@@ -529,11 +529,11 @@ export function BudgetAllocationForm({
         </div>
       </div>
 
-      <div className="flex justify-end border-t border-slate-100 pt-4">
+      <div className="flex justify-end border-t border-slate-100 pt-4 dark:border-white/10">
         <button
           type="submit"
           disabled={isPending || totalPct !== 100}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-indigo px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-indigo-dark disabled:opacity-50"
+          className="porsi-btn-interactive inline-flex items-center gap-2 rounded-full bg-[#272D73] px-7 py-3 text-sm font-medium text-white hover:bg-[#1A1F54] disabled:opacity-50 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
         >
           <span className={isPending ? "inline-flex" : "hidden"}>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

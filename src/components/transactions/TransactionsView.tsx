@@ -156,7 +156,7 @@ export function TransactionsView({
 
           <a
             href={`/api/export/csv?period=${encodeURIComponent(activePeriod)}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/12 bg-[#FFFFFF]/90 px-4 py-2 text-xs font-medium text-[#111827] transition hover:border-[#272D73]/40 dark:border-white/15 dark:bg-[#111827]/80 dark:text-slate-200 dark:hover:border-[#06B6D4]/50"
           >
             <Download className="h-3.5 w-3.5" />
             CSV
@@ -165,9 +165,9 @@ export function TransactionsView({
           <button
             type="button"
             onClick={openNewTransaction}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-indigo px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-brand-indigo-dark"
+            className="porsi-btn-interactive inline-flex items-center gap-1.5 rounded-full bg-[#272D73] px-4 py-2 text-xs font-medium text-white hover:bg-[#1A1F54] dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
           >
-            <Plus className="h-3.5 w-3.5 text-brand-cyan" />
+            <Plus className="h-3.5 w-3.5" />
             Transaksi
           </button>
         </div>
@@ -176,7 +176,7 @@ export function TransactionsView({
       {actionError ? (
         <div
           role="alert"
-          className="rounded-xl border border-brand-ink bg-brand-ink p-3 text-xs font-medium text-brand-ink"
+          className="rounded-2xl border border-red-300 bg-red-50 p-3.5 text-xs font-medium text-red-700 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200"
         >
           {actionError}
         </div>
@@ -184,24 +184,24 @@ export function TransactionsView({
 
       {/* Transactions List */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-          <p className="text-sm font-semibold text-brand-ink">
+        <div className="card-modern rounded-3xl border-dashed p-10 text-center">
+          <p className="text-sm font-semibold text-[#111827] dark:text-white">
             Belum ada transaksi yang cocok di periode ini
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-black/55 dark:text-slate-400">
             Catat uang masuk, pengeluaran harian, atau setoran tabungan dalam hitungan detik.
           </p>
           <button
             type="button"
             onClick={openNewTransaction}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand-indigo px-4 py-2 text-xs font-semibold text-white hover:bg-brand-indigo-dark"
+            className="porsi-btn-interactive mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#272D73] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#1A1F54] dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
           >
-            <Plus className="h-4 w-4 text-brand-cyan" />
+            <Plus className="h-4 w-4" />
             Catat Transaksi Pertama
           </button>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
+        <div className="card-modern overflow-hidden rounded-3xl">
           <ul className="divide-y divide-slate-100">
             {filtered.map((tx) => {
               const badge = TYPE_BADGE[tx.type];

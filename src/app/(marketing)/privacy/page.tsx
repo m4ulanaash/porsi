@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LegalPageShell } from "@/components/marketing/LegalPageShell";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi",
@@ -6,9 +7,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
+    <LegalPageShell>
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8">
-        <h1 className="text-2xl font-extrabold text-brand-ink">
+      <div className="card-modern rounded-3xl p-7 sm:p-10">
+        <p className="mb-1.5 text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+          Privasi &amp; Keamanan Data
+        </p>
+        <h1
+          className="text-3xl font-medium text-[#111827] dark:text-white"
+          style={{ letterSpacing: "-0.03em" }}
+        >
           Kebijakan Privasi PORSI
         </h1>
         <p className="mt-1 text-xs text-slate-500">
@@ -54,5 +62,6 @@ export default function PrivacyPolicyPage() {
         </div>
       </div>
     </div>
+    </LegalPageShell>
   );
 }

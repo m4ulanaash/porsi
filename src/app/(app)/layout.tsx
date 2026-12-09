@@ -3,6 +3,7 @@ import { requireAppUser } from "@/lib/supabase/guard";
 import { getTodayDateInTimezone } from "@/lib/domain/period";
 import { getAccumulatedBucketBalance } from "@/lib/domain/finance-calculator";
 import { toSafeIntegerIdr } from "@/lib/domain/money";
+import { extractUserProfile } from "@/lib/domain/profile";
 import { AppShellClient } from "@/components/layout/AppShellClient";
 import type { Category, TransactionRecord } from "@/types/domain";
 
@@ -41,6 +42,7 @@ export default async function ProtectedAppLayout({
 
   const savingsBalance = getAccumulatedBucketBalance(accumRows, "savings");
   const emergencyBalance = getAccumulatedBucketBalance(accumRows, "emergency");
+  const userProfile = extractUserProfile(user.user_metadata, user.email);
 
   return (
     <Suspense
@@ -52,11 +54,7 @@ export default async function ProtectedAppLayout({
     >
       <AppShellClient
         userEmail={user.email}
-        userFullName={
-          typeof user.user_metadata?.full_name === "string"
-            ? user.user_metadata.full_name
-            : undefined
-        }
+        userProfile={userProfile}
         categories={categories}
         todayDate={todayDate}
         savingsBalance={savingsBalance}

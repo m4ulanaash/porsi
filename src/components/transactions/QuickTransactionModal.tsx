@@ -432,14 +432,14 @@ export function QuickTransactionModal({
               type="button"
               disabled={isPending}
               onClick={onClose}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+              className="rounded-full px-5 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-indigo px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-indigo-dark disabled:opacity-60"
+              className="porsi-btn-interactive inline-flex items-center gap-2 rounded-full bg-[#272D73] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1A1F54] disabled:opacity-60 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
             >
               <span className={isPending ? "inline-flex" : "hidden"}>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

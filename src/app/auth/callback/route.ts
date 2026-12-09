@@ -14,10 +14,14 @@ export async function GET(request: Request) {
       ? candidate
       : "/dashboard";
 
-  const configuredOrigin = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
+  const isLocal =
+    origin.includes("localhost") || origin.includes("127.0.0.1");
+
   const baseOrigin =
-    configuredOrigin && configuredOrigin.startsWith("http")
-      ? configuredOrigin.replace(/\/$/, "")
+    !isLocal && forwardedHost
+      ? `${forwardedProto}://${forwardedHost}`.replace(/\/$/, "")
       : origin;
 
   if (code) {

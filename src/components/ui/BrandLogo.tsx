@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PorsiLogoIcon } from "@/components/marketing/PorsiLogoIcon";
 
 export function BrandLogo({
   href = "/",
@@ -10,19 +11,20 @@ export function BrandLogo({
   subtitle?: string;
 }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2.5">
-      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-brand-indigo/10 transition-transform duration-200 group-hover:scale-105">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={light ? "/brand/porsi-symbol-white.svg" : "/brand/porsi-app-icon.svg"}
-          alt="Logo PORSI"
-          className={light ? "h-6 w-6 object-contain" : "h-9 w-9 object-cover"}
-        />
-      </span>
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-2.5 transition-opacity duration-200 hover:opacity-85"
+    >
+      <PorsiLogoIcon
+        monochrome={light}
+        className={`h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+          light ? "text-white" : ""
+        }`}
+      />
       <span className="flex flex-col leading-none">
         <span
-          className={`text-lg font-extrabold tracking-tight ${
-            light ? "text-white" : "text-brand-indigo"
+          className={`text-xl font-medium tracking-tight ${
+            light ? "text-white" : "text-[#111827] dark:text-white"
           }`}
         >
           PORSI
@@ -30,7 +32,7 @@ export function BrandLogo({
         {subtitle ? (
           <span
             className={`mt-0.5 text-[11px] font-medium ${
-              light ? "text-slate-300" : "text-slate-500"
+              light ? "text-slate-300" : "text-black/55 dark:text-slate-400"
             }`}
           >
             {subtitle}

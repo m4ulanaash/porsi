@@ -14,13 +14,14 @@ import {
 import {
   createCategoryAction,
   removeOrArchiveCategoryAction,
-  updateUserProfileAction,
   updateUserSettingsAction,
 } from "@/actions/settings";
 import { deleteAccountAction } from "@/actions/auth";
+import { ProfileEditorCard } from "@/components/settings/ProfileEditorCard";
 import { CurrencyInput } from "@/components/ui/CurrencyInput";
 import { useToast } from "@/components/ui/ToastProvider";
 import { BUCKET_METADATA } from "@/lib/domain/money";
+import type { UserProfileData } from "@/lib/domain/profile";
 import type {
   BucketId,
   Category,
@@ -33,18 +34,16 @@ export function SettingsView({
   settings,
   categories,
   userEmail,
-  initialFullName = "",
-  initialOccupation = "",
+  initialProfile,
+  activeBucketsCount,
 }: {
   settings: UserSettings;
   categories: Category[];
   userEmail?: string;
-  initialFullName?: string;
-  initialOccupation?: string;
+  initialProfile: UserProfileData;
+  activeBucketsCount: number;
 }) {
   const toast = useToast();
-  const [fullName, setFullName] = useState(initialFullName);
-  const [occupation, setOccupation] = useState(initialOccupation);
   const [needsPct, setNeedsPct] = useState(settings.default_needs_pct);
   const [wantsPct, setWantsPct] = useState(settings.default_wants_pct);
   const [savingsPct, setSavingsPct] = useState(settings.default_savings_pct);
@@ -76,22 +75,6 @@ export function SettingsView({
 
   const totalPct = needsPct + wantsPct + savingsPct + emergencyPct;
   const activeCategories = categories.filter((c) => !c.is_archived);
-
-  function handleSaveProfile(e: React.FormEvent) {
-    e.preventDefault();
-    setFeedback(null);
-
-    startTransition(async () => {
-      const res = await updateUserProfileAction({
-        full_name: fullName,
-        occupation,
-      });
-      const text = res.message ?? res.error ?? "Gagal memperbarui profil.";
-      setFeedback({ type: res.ok ? "success" : "error", text });
-      if (res.ok) toast.success(text);
-      else toast.error(text);
-    });
-  }
 
   function handleSaveSettings(e: React.FormEvent) {
     e.preventDefault();
@@ -207,77 +190,20 @@ export function SettingsView({
         </div>
       ) : null}
 
-      {/* 0. User Account Profile (Display Name & Occupation) */}
-      <form
-        onSubmit={handleSaveProfile}
-        className="card-modern space-y-4 rounded-2xl p-6"
-      >
-        <div>
-          <h2 className="text-lg font-bold text-brand-ink">Profil Pengguna</h2>
-          <p className="text-xs text-slate-500">
-            Email terdaftar: {userEmail ?? "Pengguna PORSI"}
-          </p>
-        </div>
+      {/* 0. Social-Style User Profile Editor (Avatar, Name, Handle, Role, Payday, Bio) */}
+      <ProfileEditorCard
+        userEmail={userEmail}
+        initialProfile={initialProfile}
+        activeBucketsCount={activeBucketsCount}
+      />
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="profile-name"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
-            >
-              Nama Tampilan
-            </label>
-            <input
-              id="profile-name"
-              type="text"
-              required
-              minLength={2}
-              maxLength={60}
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Contoh: Maulana Syahputra"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-brand-ink placeholder:text-slate-400 focus:border-brand-cyan focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="profile-occupation"
-              className="mb-1.5 block text-xs font-semibold text-slate-700"
-            >
-              Status / Pekerjaan (Opsional)
-            </label>
-            <input
-              id="profile-occupation"
-              type="text"
-              maxLength={60}
-              value={occupation}
-              onChange={(e) => setOccupation(e.target.value)}
-              placeholder="Contoh: Mahasiswa / Pekerja / Freelancer"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-brand-ink placeholder:text-slate-400 focus:border-brand-cyan focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={isPending}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-indigo px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-indigo-dark disabled:opacity-50"
-          >
-            {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Simpan Profil
-          </button>
-        </div>
-      </form>
-
-      {/* 1. Financial Profile & Default 4-Bucket Ratios */}
+      {/* 1. Financial Profile & Default Core Bucket Ratios */}
       <form
         onSubmit={handleSaveSettings}
-        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
+        className="card-modern space-y-5 rounded-3xl p-6"
       >
         <div>
-          <h2 className="text-lg font-bold text-brand-ink">
+          <h2 className="text-lg font-medium text-[#111827] dark:text-white">
             Profil Finansial &amp; Rasio Default
           </h2>
           <p className="text-xs text-slate-500">
@@ -287,7 +213,7 @@ export function SettingsView({
 
         <div>
           <div className="mb-2 flex items-center justify-between text-xs font-semibold">
-            <span className="text-slate-700">Rasio Default 4 Pos (%)</span>
+            <span className="text-slate-700">Rasio Default Pos Inti (%)</span>
             <span
               className={`money-nums rounded-full px-2.5 py-0.5 ${
                 totalPct === 100
@@ -415,7 +341,7 @@ export function SettingsView({
           <button
             type="submit"
             disabled={isPending || totalPct !== 100}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-indigo px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-indigo-dark disabled:opacity-50"
+            className="porsi-btn-interactive inline-flex items-center gap-2 rounded-full bg-[#272D73] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1A1F54] disabled:opacity-50 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
           >
             {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Simpan Pengaturan
@@ -424,7 +350,7 @@ export function SettingsView({
       </form>
 
       {/* 2. Custom Categories Management */}
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+      <section className="card-modern space-y-4 rounded-3xl p-6">
         <div>
           <h2 className="text-lg font-bold text-brand-ink">
             Manajemen Kategori per Pos
@@ -471,9 +397,9 @@ export function SettingsView({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-indigo px-4 py-2 text-xs font-semibold text-white hover:bg-brand-indigo-dark disabled:opacity-50"
+            className="porsi-btn-interactive inline-flex items-center justify-center gap-1.5 rounded-full bg-[#272D73] px-5 py-2 text-xs font-medium text-white hover:bg-[#1A1F54] disabled:opacity-50 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
           >
-            <Plus className="h-4 w-4 text-brand-cyan" />
+            <Plus className="h-4 w-4" />
             Tambah
           </button>
         </form>
@@ -510,21 +436,21 @@ export function SettingsView({
 
       {/* 3. Data Backup (CSV) & Permanent Account Deletion */}
       <section className="grid gap-4 lg:grid-cols-2">
-        <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+        <div className="card-modern flex flex-col justify-between rounded-3xl p-6">
           <div>
-            <h2 className="text-base font-bold text-brand-ink">
+            <h2 className="text-base font-semibold text-[#111827] dark:text-white">
               Backup Mandiri (Export CSV)
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs leading-relaxed text-black/60 dark:text-slate-400">
               Unduh seluruh riwayat transaksi Anda kapan saja dalam format CSV ber-UTF8 BOM yang langsung rapi dibuka di Microsoft Excel maupun Google Sheets.
             </p>
           </div>
-          <div className="mt-4">
+          <div className="mt-5">
             <a
               href="/api/export/csv?period=all"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-brand-ink transition hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-full border border-black/12 bg-[#FFFFFF]/90 px-5 py-2.5 text-xs font-medium text-[#111827] transition hover:border-[#272D73]/40 dark:border-white/15 dark:bg-[#0B1120]/80 dark:text-slate-200 dark:hover:border-[#06B6D4]/50"
             >
-              <Download className="h-4 w-4 text-brand-indigo" />
+              <Download className="h-4 w-4 text-[#272D73] dark:text-[#22D3EE]" />
               Unduh Seluruh Transaksi (.CSV)
             </a>
           </div>
@@ -532,22 +458,22 @@ export function SettingsView({
 
         <form
           onSubmit={handleDeleteAccount}
-          className="rounded-2xl border border-brand-ink bg-brand-ink/40 p-6"
+          className="rounded-3xl border border-red-300/80 bg-red-50/70 p-6 dark:border-red-500/35 dark:bg-red-950/35"
         >
-          <h2 className="flex items-center gap-2 text-base font-bold text-brand-ink">
-            <AlertTriangle className="h-4 w-4 text-brand-ink" />
+          <h2 className="flex items-center gap-2 text-base font-semibold text-red-800 dark:text-red-200">
+            <AlertTriangle className="h-4 w-4 text-red-600 dark:text-red-400" />
             Zona Bahaya — Hapus Akun Permanen
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-brand-ink">
+          <p className="mt-1 text-xs leading-relaxed text-red-700/90 dark:text-red-200/80">
             Tindakan ini menghapus akun autentikasi beserta seluruh transaksi, budget, kategori, dan laporan AI Anda secara permanen tanpa dapat dipulihkan.
           </p>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder='Ketik "HAPUS AKUN"'
-              className="flex-1 rounded-xl border border-brand-ink bg-white px-3 py-2 text-xs font-semibold text-brand-ink placeholder:text-slate-400 focus:border-brand-ink focus:outline-none"
+              className="flex-1 rounded-full border border-red-300 bg-white px-4 py-2 text-xs font-medium text-[#111827] placeholder:text-slate-400 focus:border-red-500 focus:outline-none dark:border-red-500/40 dark:bg-[#0B1120] dark:text-white"
             />
             <button
               type="submit"
@@ -555,7 +481,7 @@ export function SettingsView({
                 isPending ||
                 deleteConfirmText.trim().toUpperCase() !== "HAPUS AKUN"
               }
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-ink px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-ink disabled:opacity-40"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-red-600 px-5 py-2 text-xs font-medium text-white transition hover:bg-red-700 disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Hapus Permanen

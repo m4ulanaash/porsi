@@ -10,9 +10,9 @@
   --color-brand-cyan-dark: #0891B2;
   --color-brand-cyan-light: #ECFEFF;
   --color-brand-ink: #111827;
-  --color-surface-bg: #F4F7FB;
+  --color-surface-bg: #F5F5F5;
   --color-surface-card: #FFFFFF;
-  --color-surface-border: #E2E8F0;
+  --color-surface-border: rgba(17, 24, 39, 0.08);
 
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -68,20 +68,20 @@
 }
 
 .card-modern {
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 24, 39, 0.08);
   box-shadow:
     0 1px 2px rgba(17, 24, 39, 0.03),
-    0 12px 28px -18px rgba(39, 45, 115, 0.14);
-  backdrop-filter: blur(12px);
+    0 16px 34px -22px rgba(39, 45, 115, 0.14);
+  backdrop-filter: blur(14px);
 }
 
 html.dark .card-modern {
-  background-color: rgba(17, 24, 39, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.35),
-    0 14px 32px -18px rgba(6, 182, 212, 0.14);
+    0 18px 36px -22px rgba(6, 182, 212, 0.16);
 }
 
 /* Clean dark-mode surface & readable contrast harmonization across all pages */
@@ -245,4 +245,186 @@ html.dark .hero-animated-gradient {
 
 .porsi-chart-line-slow {
   animation: porsiGradientFlow 18s linear infinite;
+}
+
+@keyframes porsiLandingMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.porsi-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: porsiLandingMarquee 22s linear infinite;
+}
+
+.porsi-backers-track {
+  display: flex;
+  width: max-content;
+  animation: porsiLandingMarquee 30s linear infinite;
+}
+
+.porsi-marquee-track:hover,
+.porsi-backers-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes porsiVisualBreathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(-0.6%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.porsi-visual-breathe {
+  animation: porsiVisualBreathe 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.porsi-btn-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.porsi-btn-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.porsi-btn-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(6, 182, 212, 0.45);
+}
+
+.porsi-btn-interactive:hover::after {
+  transform: translateX(260%) skewX(-20deg);
+}
+
+.porsi-btn-interactive:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes porsiSculptureFloat {
+  0% {
+    transform: translate3d(0, 0px, 0) scale(1) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.045) rotate(1.4deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1) rotate(-1.4deg);
+  }
+}
+
+@keyframes porsiHaloPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes porsiHeroChartDraw {
+  0% {
+    stroke-dashoffset: 2400;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -2400;
+  }
+}
+
+@keyframes porsiHeroChartDash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes porsiCandlePulse {
+  0%,
+  100% {
+    transform: scaleY(0.86);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1.12);
+    opacity: 0.72;
+  }
+}
+
+@keyframes porsiTickerPing {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+}
+
+.porsi-sculpture-float {
+  animation: porsiSculptureFloat 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.porsi-hero-chart-line {
+  stroke-dasharray: 2400;
+  animation: porsiHeroChartDraw 14s ease-in-out infinite;
+}
+
+.porsi-hero-chart-ma {
+  stroke-dasharray: 10 10;
+  animation: porsiHeroChartDash 5s linear infinite;
+}
+
+.porsi-candle-pulse {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: porsiCandlePulse 4.8s ease-in-out infinite;
+}
+
+.porsi-ticker-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: porsiTickerPing 3.2s ease-in-out infinite;
+}
+
+.porsi-halo-pulse {
+  animation: porsiHaloPulse 8s ease-in-out infinite;
 }

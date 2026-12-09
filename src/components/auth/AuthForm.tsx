@@ -49,26 +49,32 @@ export function AuthForm({
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+    <div className="card-modern w-full max-w-md rounded-3xl p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-brand-ink">
+        <p className="mb-1.5 text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+          {mode === "login" ? "Selamat Datang Kembali" : "Mulai Bersama PORSI"}
+        </p>
+        <h1
+          className="text-3xl font-medium leading-tight text-[#111827] dark:text-white"
+          style={{ letterSpacing: "-0.03em" }}
+        >
           {mode === "login"
             ? "Masuk ke Akun PORSI"
             : "Buat Akun PORSI Gratis"}
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-black/60 dark:text-slate-400">
           {mode === "login"
-            ? "Lanjutkan disiplin alokasi 4 pos bulanan Anda."
-            : "Setup porsi keuangan & indikator investasi kurang dari 30 detik."}
+            ? "Lanjutkan disiplin alokasi pos keuangan Anda."
+            : "Setup pos keuangan & indikator investasi kurang dari 30 detik."}
         </p>
       </div>
 
       {error ? (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-xl border border-brand-ink bg-brand-ink p-3.5 text-sm text-brand-ink"
+          className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-3.5 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-300" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -87,7 +93,7 @@ export function AuthForm({
         type="button"
         disabled={isPending}
         onClick={handleGoogle}
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2.5 rounded-full border border-black/12 bg-[#FFFFFF]/95 px-5 py-3 text-sm font-medium text-slate-900 transition-all duration-200 hover:border-[#272D73]/40 hover:bg-[#FFFFFF] disabled:opacity-60 dark:border-white/20 dark:bg-[#162033] dark:text-[#F8FAFC] dark:hover:border-[#06B6D4]/60 dark:hover:bg-[#1E293B]"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -161,7 +167,7 @@ export function AuthForm({
         <button
           type="submit"
           disabled={isPending}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-indigo px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-indigo-dark disabled:opacity-60"
+          className="porsi-btn-interactive flex w-full items-center justify-center gap-2 rounded-full bg-[#272D73] px-6 py-3 text-sm font-medium text-white hover:bg-[#1A1F54] disabled:opacity-60 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
         >
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {mode === "login" ? "Masuk Sekarang" : "Daftar & Mulai Onboarding"}

@@ -10,20 +10,23 @@ export default function AppErrorBoundary({
   reset: () => void;
 }) {
   return (
-    <div className="mx-auto my-12 max-w-md rounded-2xl border border-brand-ink bg-white p-6 text-center shadow-xs">
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-ink/10 text-brand-ink">
+    <div className="card-modern mx-auto my-12 max-w-md rounded-3xl p-8 text-center">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#06B6D4]/15 text-[#0891B2] dark:text-[#22D3EE]">
         <AlertTriangle className="h-5 w-5" />
       </div>
-      <h2 className="text-lg font-bold text-brand-ink">
+      <h2
+        className="text-xl font-medium text-[#111827] dark:text-white"
+        style={{ letterSpacing: "-0.02em" }}
+      >
         Terjadi Kendala Memuat Halaman
       </h2>
-      <p className="mt-1.5 text-sm text-slate-600">
+      <p className="mt-2 text-sm text-black/60 dark:text-slate-400">
         {error.message || "Gagal memuat data sementara waktu."}
       </p>
       <button
         type="button"
         onClick={reset}
-        className="mt-5 rounded-xl bg-brand-indigo px-4 py-2 text-sm font-semibold text-white hover:bg-brand-indigo-dark"
+        className="porsi-btn-interactive mt-6 rounded-full bg-[#272D73] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#1A1F54] dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
       >
         Coba Muat Ulang
       </button>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAppUser } from "@/lib/supabase/guard";
+import { extractUserProfile } from "@/lib/domain/profile";
 import { SettingsView } from "@/components/settings/SettingsView";
 import type { Category } from "@/types/domain";
 import type { CustomBucketItem } from "@/actions/budgets";
@@ -33,25 +34,31 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-brand-ink">
+        <p className="mb-1 text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+          Kontrol Akun &amp; Privasi
+        </p>
+        <h1
+          className="text-3xl font-medium leading-tight text-[#111827] dark:text-white"
+          style={{ letterSpacing: "-0.03em" }}
+        >
           Pengaturan &amp; Privasi Data
         </h1>
-        <p className="mt-0.5 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-black/60 dark:text-slate-400">
           Kelola profil akun, susunan {savedCustomBuckets.length} pos aktif, target Dana Darurat, profil risiko, kategori, ekspor CSV, dan akun Anda.
         </p>
       </div>
 
       {/* Active Multi-Pos Summary synced with /budget */}
-      <div className="card-modern flex flex-col justify-between gap-3 rounded-2xl p-5 sm:flex-row sm:items-center">
+      <div className="card-modern flex flex-col justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-sm font-extrabold text-brand-ink">
+          <h2 className="text-sm font-semibold text-[#111827] dark:text-white">
             Konfigurasi Pos Aktif ({savedCustomBuckets.length} Pos)
           </h2>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
             {savedCustomBuckets.map((b) => (
               <span
                 key={b.id}
-                className="money-nums rounded-full border border-brand-cyan/35 bg-brand-cyan-light px-2.5 py-1 text-xs font-bold text-brand-indigo dark:text-brand-cyan"
+                className="money-nums rounded-full border border-[#06B6D4]/30 bg-[#ECFEFF] px-3 py-1 text-xs font-medium text-[#272D73] dark:border-[#06B6D4]/35 dark:bg-[#06B6D4]/15 dark:text-[#22D3EE]"
               >
                 {b.name} · {b.pct}%
               </span>
@@ -60,7 +67,7 @@ export default async function SettingsPage() {
         </div>
         <Link
           href="/budget"
-          className="inline-flex shrink-0 items-center justify-center rounded-xl bg-brand-indigo px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-indigo-dark"
+          className="porsi-btn-interactive inline-flex shrink-0 items-center justify-center rounded-full bg-[#272D73] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#1A1F54] dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
         >
           Ubah Jumlah &amp; Preset Pos →
         </Link>
@@ -70,16 +77,8 @@ export default async function SettingsPage() {
         settings={settings}
         categories={(categories ?? []) as Category[]}
         userEmail={user.email}
-        initialFullName={
-          typeof user.user_metadata?.full_name === "string"
-            ? user.user_metadata.full_name
-            : ""
-        }
-        initialOccupation={
-          typeof user.user_metadata?.occupation === "string"
-            ? user.user_metadata.occupation
-            : ""
-        }
+        initialProfile={extractUserProfile(user.user_metadata, user.email)}
+        activeBucketsCount={savedCustomBuckets.length}
       />
     </div>
   );

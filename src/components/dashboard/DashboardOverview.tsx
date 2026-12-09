@@ -119,15 +119,15 @@ export function DashboardOverview({
               </span>{" "}
               di atas rencana awal
             </p>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Bagikan otomatis ke 4 pos sesuai rasio agar target tabungan &amp; batas belanja tetap sinkron.
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              Bagikan otomatis ke {customBuckets.length} pos aktif sesuai rasio agar target tabungan &amp; batas belanja tetap sinkron.
             </p>
           </div>
           <button
             type="button"
             disabled={isPending}
             onClick={handleAutoAllocate}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-indigo px-4 py-2.5 text-xs font-bold text-white shadow-sm transition duration-200 hover:bg-brand-indigo-dark disabled:opacity-60"
+            className="porsi-btn-interactive inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#272D73] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#1A1F54] disabled:opacity-60 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
           >
             {isPending ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function DashboardOverview({
               {formatRupiah(summary.unallocatedFreeCash)}
             </p>
             <p className="mt-1 text-xs text-slate-300">
-              Sisa kas setelah pengeluaran konsumtif &amp; setoran 4 pos
+              Sisa kas setelah pengeluaran konsumtif &amp; setoran {customBuckets.length} pos
             </p>
 
             <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">

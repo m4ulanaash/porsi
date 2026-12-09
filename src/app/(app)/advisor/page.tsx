@@ -42,12 +42,18 @@ export default async function AdvisorPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-brand-ink">
+          <p className="mb-1 text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+            Gemini AI Monthly Advisor
+          </p>
+          <h1
+            className="text-3xl font-medium leading-tight text-[#111827] dark:text-white"
+            style={{ letterSpacing: "-0.03em" }}
+          >
             Rekap Bulanan &amp; AI Advisor
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-black/60 dark:text-slate-400">
             Evaluasi pengeluaran per pos, top 5 kategori terbesar, serta saran spesifik dari Gemini AI.
           </p>
         </div>

@@ -374,16 +374,16 @@ export function MonthlyAdvisorView({
                 (!analysis && remainingQuota === 0)
               }
               onClick={() => handleGenerate(Boolean(analysis))}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-indigo px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-indigo-dark disabled:opacity-50"
+              className="porsi-btn-interactive inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#272D73] px-6 py-3 text-sm font-medium text-white hover:bg-[#1A1F54] disabled:opacity-50 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
             >
               <span className={isGenerating ? "inline-flex" : "hidden"}>
-                <Loader2 className="h-4 w-4 animate-spin text-brand-cyan" aria-hidden="true" />
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               </span>
               <span className={!isGenerating && Boolean(analysis) ? "inline-flex" : "hidden"}>
-                <RefreshCw className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className={!isGenerating && !analysis ? "inline-flex" : "hidden"}>
-                <Sparkles className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
               </span>
               <span>
                 {isGenerating
@@ -632,7 +632,7 @@ export function MonthlyAdvisorView({
                   type="button"
                   disabled={isApplyingRatio}
                   onClick={handleApplyRecommendation}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-indigo px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition hover:bg-brand-indigo-dark disabled:opacity-60"
+                  className="porsi-btn-interactive mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#272D73] px-5 py-2.5 text-xs font-medium text-white hover:bg-[#1A1F54] disabled:opacity-60 dark:bg-[#06B6D4] dark:text-[#0B1120] dark:hover:bg-[#22D3EE]"
                 >
                   <span className={isApplyingRatio ? "inline-flex" : "hidden"}>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

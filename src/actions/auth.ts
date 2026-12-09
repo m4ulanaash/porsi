@@ -59,6 +59,30 @@ export async function signInWithPasswordAction(
   redirect("/dashboard");
 }
 
+async function resolveRequestOrigin(): Promise<string> {
+  const headerStore = await headers();
+  const originHeader = headerStore.get("origin");
+  if (originHeader && originHeader.startsWith("http")) {
+    return originHeader.replace(/\/$/, "");
+  }
+
+  const forwardedHost = headerStore.get("x-forwarded-host");
+  const host = forwardedHost || headerStore.get("host");
+  if (host) {
+    const proto =
+      headerStore.get("x-forwarded-proto") ||
+      (host.startsWith("localhost") || host.startsWith("127.0.0.1")
+        ? "http"
+        : "https");
+    return `${proto}://${host}`.replace(/\/$/, "");
+  }
+
+  return (
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+    "http://localhost:3000"
+  );
+}
+
 export async function signUpWithPasswordAction(
   formData: FormData
 ): Promise<ActionResult> {
@@ -79,11 +103,7 @@ export async function signUpWithPasswordAction(
     return { ok: false, error: parsed.error.issues[0]?.message };
   }
 
-  const headerStore = await headers();
-  const origin =
-    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-    headerStore.get("origin") ||
-    "http://localhost:3000";
+  const origin = await resolveRequestOrigin();
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -119,17 +139,13 @@ export async function signInWithGoogleAction(): Promise<ActionResult> {
     };
   }
 
-  const headerStore = await headers();
-  const origin =
-    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
-    headerStore.get("origin") ||
-    "http://localhost:3000";
+  const origin = await resolveRequestOrigin();
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: `${origin}/auth/callback?next=/dashboard`,
+      redirectTo: `${origin}/auth/callback`,
     },
   });
 
